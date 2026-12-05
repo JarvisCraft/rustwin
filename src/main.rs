@@ -3,6 +3,7 @@ use std::time::Duration;
 include!(concat!(env!("OUT_DIR"), "/i18n/mod.rs"));
 use crate::i18n::*;
 use leptos::prelude::*;
+use leptos_use_timestamp::use_timestamp;
 
 fn main() {
     console_error_panic_hook::set_once();
@@ -41,7 +42,7 @@ fn Timer() -> impl IntoView {
 
     let i18n = use_i18n();
 
-    let timestamp = leptos_use::use_timestamp();
+    let timestamp = use_timestamp();
     let duration = move || {
         let duration = Duration::from_millis(timestamp.get() as u64 - RUST_1_0_INIT_TIMESTAMP);
         humantime::format_duration(duration).to_string()
